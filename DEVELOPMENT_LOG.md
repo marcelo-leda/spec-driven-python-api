@@ -1,0 +1,209 @@
+# Passo a passo do desenvolvimento
+
+Este documento registra a evolução do projeto `spec-driven-python-api`.
+
+O objetivo é permitir que o projeto seja estudado de três formas complementares:
+
+* pelo código-fonte;
+* pelo histórico de commits do Git;
+* por este passo a passo.
+
+Cada etapa explica o que foi feito, por que a decisão foi tomada e quais comandos foram utilizados.
+
+---
+
+## Passo 1 — Inicialização do repositório
+
+### Objetivo
+
+Criar a estrutura mínima do projeto antes da introdução de frameworks, ferramentas de IA ou implementação da API.
+
+### Arquivos criados
+
+```text
+.gitignore
+README.md
+pyproject.toml
+```
+
+### Comandos principais
+
+```powershell
+mkdir spec-driven-python-api
+cd spec-driven-python-api
+
+git init
+```
+
+O `pyproject.toml` foi criado apenas com os metadados básicos do projeto e sem dependências.
+
+Neste momento ainda não existia código da aplicação.
+
+### Por que começar assim?
+
+O objetivo é manter o histórico do Git simples e didático.
+
+Isso permite visualizar claramente quando cada tecnologia ou decisão foi introduzida no projeto.
+
+### Commit
+
+```text
+chore: initialize project repository
+```
+
+---
+
+## Passo 2 — Configuração do ambiente Python
+
+### Objetivo
+
+Preparar o ambiente Python e adicionar o FastAPI como framework da aplicação.
+
+### Python
+
+O projeto utiliza Python 3.12.
+
+A versão foi definida através do `uv`:
+
+```powershell
+uv python pin 3.12
+```
+
+Isso criou:
+
+```text
+.python-version
+```
+
+### Ambiente virtual
+
+O ambiente do projeto foi criado e sincronizado com:
+
+```powershell
+uv sync
+```
+
+O `uv` utiliza:
+
+```text
+.venv/
+```
+
+como ambiente virtual local.
+
+Esse diretório não é versionado pelo Git.
+
+### FastAPI
+
+O FastAPI foi adicionado como dependência do projeto:
+
+```powershell
+uv add "fastapi[standard]"
+```
+
+O comando atualizou:
+
+```text
+pyproject.toml
+uv.lock
+```
+
+O `pyproject.toml` declara as dependências utilizadas pelo projeto.
+
+O `uv.lock` registra as versões resolvidas dessas dependências para permitir a reprodução do ambiente.
+
+### Verificação
+
+O ambiente pode ser verificado com:
+
+```powershell
+uv run python --version
+uv run fastapi --help
+```
+
+Ainda não existe código da API.
+
+A implementação será criada somente depois da definição das especificações.
+
+### Commit
+
+```text
+chore: configure Python environment and FastAPI
+```
+
+---
+
+## Passo 3 — Configuração do GitHub Spec Kit
+
+### Objetivo
+
+Adicionar o GitHub Spec Kit ao fluxo de desenvolvimento.
+
+O Spec Kit será utilizado para conduzir o desenvolvimento orientado por especificações antes da implementação do endpoint.
+
+A aplicação terá apenas uma funcionalidade:
+
+```http
+GET /ceps/{cep}
+```
+
+Entretanto, essa funcionalidade ainda não será implementada neste passo.
+
+### Instalação do Specify CLI
+
+O CLI do Spec Kit é instalado como uma ferramenta do ambiente de desenvolvimento:
+
+```powershell
+uv tool install specify-cli
+```
+
+Ele não é uma dependência da aplicação e, portanto, não é adicionado ao `pyproject.toml`.
+
+### Verificação
+
+```powershell
+specify version
+```
+
+### Inicialização
+
+Como o projeto já existe, o Spec Kit é inicializado no diretório atual:
+
+```powershell
+specify init . --script ps
+```
+
+Durante a inicialização deve ser selecionado o agente de IA que será utilizado no desenvolvimento.
+
+Como o projeto está sendo desenvolvido no Windows/PowerShell, os scripts do Spec Kit são configurados na variante PowerShell.
+
+### Resultado esperado
+
+A inicialização adiciona ao projeto a estrutura utilizada pelo Spec Kit, incluindo:
+
+```text
+.specify/
+```
+
+Também poderão ser criados diretórios específicos para o agente de IA escolhido.
+
+Esses arquivos fazem parte do projeto e devem permanecer versionados no Git.
+
+### Verificação
+
+Após a inicialização:
+
+```powershell
+specify integration list
+git status
+```
+
+Neste estágio ainda não existe implementação do endpoint.
+
+O próximo passo será definir os princípios do projeto através da Constituição do Spec Kit.
+
+### Commit
+
+```text
+chore: initialize GitHub Spec Kit
+```
