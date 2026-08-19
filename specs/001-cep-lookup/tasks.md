@@ -20,7 +20,7 @@ independently testable.
 
 **Purpose**: Add only the dependencies and files required by the implementation plan.
 
-- [ ] T001 [P] Add HTTPX and pytest dependencies to `pyproject.toml`
+- [ ] T001 [P] Add HTTPX and pytest dependencies using `uv add` so `pyproject.toml` and `uv.lock` stay synchronized
 - [ ] T002 Create the planned application and test file structure in `app/__init__.py`, `app/main.py`, `app/models.py`, `app/brasil_api.py`, and `tests/test_ceps.py`
 
 ---
@@ -29,7 +29,7 @@ independently testable.
 
 **Purpose**: Prepare shared test replacement for BrasilAPI before writing story tests.
 
-- [ ] T003 Define reusable fake BrasilAPI dependency helpers for API tests in `tests/test_ceps.py`
+- [ ] T003 Prepare reusable fake BrasilAPI test doubles in `tests/test_ceps.py` to be wired to the FastAPI dependency after T007
 
 **Checkpoint**: Test scaffolding is ready; user story tests can now be written before implementation.
 
@@ -41,12 +41,13 @@ independently testable.
 including the case where `neighborhood` or `street` is unavailable.
 
 **Independent Test**: API tests in `tests/test_ceps.py` verify HTTP `200`,
-exact public response fields, no provider-specific `service` field, and empty
-strings for unavailable address fields.
+that `GET /ceps/{cep}` works without authentication headers, exact public
+response fields, no provider-specific `service` field, and empty strings for
+unavailable address fields.
 
 ### Tests for User Story 1
 
-- [ ] T004 [US1] Add tests for complete and incomplete successful CEP responses in `tests/test_ceps.py`
+- [ ] T004 [US1] Add tests for unauthenticated complete and incomplete successful CEP responses in `tests/test_ceps.py`
 
 ### Implementation for User Story 1
 
@@ -63,11 +64,12 @@ strings for unavailable address fields.
 **Goal**: Reject invalid CEP formats locally and avoid any external lookup.
 
 **Independent Test**: API tests in `tests/test_ceps.py` verify HTTP `400`,
-`error` and `message`, and that the fake BrasilAPI dependency is not called.
+`error` and `message`, safe error content with no internal details, and that
+the fake BrasilAPI dependency is not called.
 
 ### Tests for User Story 2
 
-- [ ] T008 [US2] Add invalid CEP tests for letters, punctuation, spaces, too few digits, too many digits, and no provider call in `tests/test_ceps.py`
+- [ ] T008 [US2] Add invalid CEP tests for letters, punctuation, spaces, too few digits, too many digits, no provider call, and safe HTTP `400` error messages in `tests/test_ceps.py`
 
 ### Implementation for User Story 2
 
@@ -84,11 +86,11 @@ failures, provider timeouts, and unexpected provider responses.
 
 **Independent Test**: API tests in `tests/test_ceps.py` verify HTTP `404`,
 `502`, and `504` outcomes, required error body fields, and absence of internal
-implementation details.
+implementation details in every error response.
 
 ### Tests for User Story 3
 
-- [ ] T010 [US3] Add tests for nonexistent CEP HTTP `404` with `error` and `message` in `tests/test_ceps.py`
+- [ ] T010 [US3] Add tests for nonexistent CEP HTTP `404` with `error`, `message`, and safe error content in `tests/test_ceps.py`
 - [ ] T011 [US3] Add tests for provider/network failure HTTP `502`, timeout HTTP `504`, unexpected provider response HTTP `502`, and safe error bodies in `tests/test_ceps.py`
 
 ### Implementation for User Story 3
