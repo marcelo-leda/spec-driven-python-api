@@ -258,3 +258,73 @@ especificação, planejamento, tarefas revisadas e critérios de teste.
 ```text
 docs: establish project constitution
 ```
+
+---
+
+## Passo 5 — Especificação funcional da consulta de CEP
+
+### Objetivo
+
+Criar a especificação funcional da única funcionalidade da API:
+
+```http
+GET /ceps/{cep}
+```
+
+A funcionalidade permite que um consumidor informe um CEP brasileiro e receba
+dados de endereço normalizados obtidos a partir de um provedor externo de dados
+de CEP.
+
+### Arquivos criados
+
+```text
+specs/001-cep-lookup/spec.md
+specs/001-cep-lookup/checklists/requirements.md
+.specify/feature.json
+```
+
+### Decisões principais
+
+A especificação foi mantida independente de tecnologia. Ela descreve o que a API
+deve fazer e por que esse comportamento importa, sem definir detalhes de Python,
+FastAPI, bibliotecas HTTP, provedor específico, estrutura de pastas, classes ou
+módulos.
+
+Foram definidos cenários para:
+
+* consulta bem-sucedida de CEP existente;
+* rejeição de CEP com formato inválido antes de consulta externa;
+* CEP corretamente formatado, mas inexistente;
+* falhas e timeouts do provedor externo;
+* CEP existente com campos de endereço indisponíveis.
+
+### Validação
+
+Também foi criada uma checklist de qualidade da especificação em:
+
+```text
+specs/001-cep-lookup/checklists/requirements.md
+```
+
+Todos os itens da checklist foram marcados como concluídos, e a especificação
+ficou pronta para a fase de planejamento.
+
+### Commit 
+
+```text
+docs: specify cep lookup feature
+```
+
+### Revisão da especificação
+
+Após revisão, a especificação foi refinada para deixar explícitos pontos que
+poderiam gerar ambiguidade durante o planejamento e a implementação:
+
+* CEP válido significa exatamente 8 caracteres, todos numéricos;
+* a resposta de sucesso possui formato JSON com `cep`, `state`, `city`,
+  `neighborhood` e `street`;
+* `neighborhood` e `street` podem estar indisponíveis para um CEP existente e,
+  nesse caso, devem ser retornados como strings vazias;
+* campos incompletos não devem ser tratados automaticamente como CEP inexistente;
+* os erros foram diferenciados entre validação, não encontrado, falha do
+  provedor, timeout e resposta inesperada do provedor.
