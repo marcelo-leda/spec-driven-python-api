@@ -40,7 +40,28 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Answer each gate explicitly. Any failed gate MUST be listed in Complexity
+Tracking with justification before implementation tasks are generated.
+
+- **Educational clarity**: Does the plan favor readable, beginner-friendly
+  implementation and explain important decisions in plain language?
+- **Specification-first readiness**: Has the feature specification been reviewed,
+  and does it describe what and why before this plan describes how?
+- **Simplicity and YAGNI**: Does the plan avoid speculative architecture such as
+  repositories, domain layers, CQRS, event buses, databases, caching, or
+  distributed components unless required by the current specification?
+- **Testing**: Does the plan identify automated tests for expected behavior,
+  invalid input, and important failure scenarios?
+- **External service reliability**: For external HTTP calls, does the plan require
+  explicit timeouts, predictable failure handling, and tests that do not depend
+  on the real external service?
+- **Python code quality**: Does the plan use idiomatic Python/FastAPI practices,
+  appropriate type hints, and small focused modules/functions?
+- **Documentation and Git traceability**: Does the plan identify documentation
+  updates, including DEVELOPMENT_LOG.md for significant steps, and support clear
+  focused commits?
+- **AI-assisted development**: Have AI-generated suggestions been reviewed, and
+  is any generated complexity justified?
 
 ## Project Structure
 

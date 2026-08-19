@@ -207,3 +207,54 @@ O próximo passo será definir os princípios do projeto através da Constituiç
 ```text
 chore: initialize GitHub Spec Kit
 ```
+
+---
+
+## Passo 4 — Criação da Constituição do projeto
+
+### Objetivo
+
+Definir os princípios que governam especificações, planos, tarefas,
+implementação, testes, documentação e uso de IA neste projeto educacional.
+
+### Arquivos atualizados
+
+```text
+.specify/memory/constitution.md
+.specify/templates/plan-template.md
+.specify/templates/tasks-template.md
+DEVELOPMENT_LOG.md
+```
+
+### Decisões principais
+
+A Constituição foi criada na versão `1.0.0` com foco em:
+
+* clareza educacional;
+* desenvolvimento specification-first;
+* simplicidade e YAGNI;
+* testes automatizados;
+* confiabilidade ao integrar serviços externos;
+* qualidade de código Python;
+* rastreabilidade por documentação e Git;
+* revisão humana de artefatos gerados por IA.
+
+Os templates do Spec Kit também foram ajustados para refletir esses princípios.
+Em especial, o template de plano agora inclui gates constitucionais explícitos e
+o template de tarefas trata testes automatizados como obrigatórios para o
+comportamento da aplicação.
+
+### Por que isso importa?
+
+Como o objetivo do repositório é ensinar desenvolvimento orientado por
+especificações com apoio de IA, os princípios precisam ser visíveis antes da
+primeira implementação.
+
+Isso evita que a API seja criada diretamente no código sem antes passar por
+especificação, planejamento, tarefas revisadas e critérios de teste.
+
+### Commit sugerido
+
+```text
+docs: establish project constitution
+```
