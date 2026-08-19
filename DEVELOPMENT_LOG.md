@@ -328,3 +328,17 @@ poderiam gerar ambiguidade durante o planejamento e a implementação:
 * campos incompletos não devem ser tratados automaticamente como CEP inexistente;
 * os erros foram diferenciados entre validação, não encontrado, falha do
   provedor, timeout e resposta inesperada do provedor.
+
+### Clarificações antes do planejamento
+
+Antes da fase de planejamento técnico, a especificação foi revisada com o fluxo
+de clarificação do Spec Kit para reduzir ambiguidades importantes.
+
+Foram registradas as seguintes decisões:
+
+* consulta bem-sucedida retorna HTTP `200`;
+* CEP inválido retorna HTTP `400`;
+* CEP inexistente retorna HTTP `404`;
+* falha de comunicação com o provedor ou resposta inesperada retorna HTTP `503`;
+* timeout do provedor retorna HTTP `504`;
+* respostas de erro sempre incluem `error` e `message`.
