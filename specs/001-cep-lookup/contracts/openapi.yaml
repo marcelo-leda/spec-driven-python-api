@@ -1,0 +1,125 @@
+openapi: 3.1.0
+info:
+  title: spec-driven-python-api CEP Lookup
+  version: 0.1.0
+  description: Public contract for looking up normalized address data by Brazilian CEP.
+paths:
+  /ceps/{cep}:
+    get:
+      summary: Look up a Brazilian CEP
+      operationId: lookupCep
+      security: []
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          description: CEP with exactly 8 numeric digits.
+          schema:
+            type: string
+            pattern: '^[0-9]{8}$'
+            examples:
+              - '01001000'
+      responses:
+        '200':
+          description: CEP found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CepResponse'
+              examples:
+                complete:
+                  value:
+                    cep: '01001000'
+                    state: SP
+                    city: Sao Paulo
+                    neighborhood: Se
+                    street: Praca da Se
+                incomplete:
+                  value:
+                    cep: '69999999'
+                    state: AC
+                    city: Example City
+                    neighborhood: ''
+                    street: ''
+        '400':
+          description: CEP format is invalid; no external lookup is attempted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidCep:
+                  value:
+                    error: invalid_cep
+                    message: CEP must contain exactly 8 numeric digits.
+        '404':
+          description: CEP has a valid format but does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                notFound:
+                  value:
+                    error: cep_not_found
+                    message: CEP was not found.
+        '502':
+          description: External provider failed or returned an unusable response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                providerFailure:
+                  value:
+                    error: provider_error
+                    message: Address lookup service is unavailable.
+        '504':
+          description: External provider did not respond within the allowed time.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                providerTimeout:
+                  value:
+                    error: provider_timeout
+                    message: Address lookup service timed out.
+components:
+  schemas:
+    CepResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - cep
+        - state
+        - city
+        - neighborhood
+        - street
+      properties:
+        cep:
+          type: string
+          pattern: '^[0-9]{8}$'
+        state:
+          type: string
+        city:
+          type: string
+        neighborhood:
+          type: string
+          description: Empty string when unavailable for an existing CEP.
+        street:
+          type: string
+          description: Empty string when unavailable for an existing CEP.
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Stable client-readable error identifier.
+        message:
+          type: string
+          description: Safe human-readable explanation.

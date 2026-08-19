@@ -50,7 +50,7 @@ implementation details.
 
 ### Session 2026-08-19
 
-- Q: Which HTTP status codes should represent each error outcome? -> A: Invalid CEP = `400`, not found = `404`, provider unavailable/unexpected = `503`, timeout = `504`.
+- Q: Which HTTP status codes should represent each error outcome? -> A: Invalid CEP = `400`, not found = `404`, provider unavailable/unexpected = `502`, timeout = `504`.
 - Q: What minimum response body should API errors use? -> A: Error responses always include `error` and `message`.
 - Q: Which HTTP status should a successful lookup return? -> A: Successful lookup always returns HTTP `200`.
 
@@ -170,7 +170,7 @@ returns predictable error responses without exposing implementation details.
   return a not-found response using HTTP status `404`.
 - **FR-009**: The endpoint MUST NOT require authentication.
 - **FR-010**: Failures communicating with the external CEP data provider MUST
-  produce predictable API error responses using HTTP status `503`.
+  produce predictable API error responses using HTTP status `502`.
 - **FR-011**: External provider timeouts MUST produce predictable API error
   responses using HTTP status `504`.
 - **FR-012**: Error responses caused by external provider failures or timeouts
@@ -190,9 +190,9 @@ returns predictable error responses without exposing implementation details.
 | Successful lookup with incomplete address | CEP exists, but `neighborhood` or `street` is unavailable | Return HTTP `200` with unavailable fields as empty strings |
 | Client validation error | CEP is not exactly 8 numeric digits | Return HTTP `400` with `error` and `message`, and do not attempt an external lookup |
 | Not found | CEP has exactly 8 numeric digits but does not exist | Return HTTP `404` with `error` and `message` |
-| Provider unavailable | Address data cannot be retrieved because provider communication fails | Return HTTP `503` with `error` and `message`, without internal details |
+| Provider unavailable | Address data cannot be retrieved because provider communication fails | Return HTTP `502` with `error` and `message`, without internal details |
 | Provider timeout | Address data cannot be retrieved before the allowed waiting time ends | Return HTTP `504` with `error` and `message`, without internal details |
-| Unexpected provider response | Provider returns unusable data for the lookup | Return HTTP `503` with `error` and `message`, without internal details |
+| Unexpected provider response | Provider returns unusable data for the lookup | Return HTTP `502` with `error` and `message`, without internal details |
 
 ### Key Entities *(include if feature involves data)*
 
@@ -221,7 +221,7 @@ returns predictable error responses without exposing implementation details.
   not-found response with HTTP `404`.
 - **SC-004**: 100% of simulated external provider failures and timeouts return
   predictable API error responses without internal implementation details:
-  provider failures and unexpected responses use HTTP `503`; timeouts use HTTP
+  provider failures and unexpected responses use HTTP `502`; timeouts use HTTP
   `504`.
 - **SC-005**: The feature can be validated through automated tests covering
   successful lookup, invalid input, not-found CEP, provider failure, timeout, and

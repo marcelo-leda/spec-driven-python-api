@@ -329,6 +329,27 @@ poderiam gerar ambiguidade durante o planejamento e a implementação:
 * os erros foram diferenciados entre validação, não encontrado, falha do
   provedor, timeout e resposta inesperada do provedor.
 
+
+---
+
+## Passo 6 — Clarificação da especificação
+
+### Objetivo
+
+Revisar a especificação inicial da consulta de CEP e eliminar ambiguidades
+relevantes antes da criação do plano técnico.
+
+O Spec Kit oferece um fluxo estruturado de clarificação que analisa a
+especificação atual, faz perguntas sobre pontos indefinidos e registra as
+decisões tomadas.
+
+### Comando utilizado
+
+Como o projeto utiliza Codex em skills mode:
+
+```text
+$speckit-clarify
+
 ### Clarificações antes do planejamento
 
 Antes da fase de planejamento técnico, a especificação foi revisada com o fluxo
@@ -339,6 +360,91 @@ Foram registradas as seguintes decisões:
 * consulta bem-sucedida retorna HTTP `200`;
 * CEP inválido retorna HTTP `400`;
 * CEP inexistente retorna HTTP `404`;
-* falha de comunicação com o provedor ou resposta inesperada retorna HTTP `503`;
+* falha de comunicação com o provedor ou resposta inesperada retorna HTTP `502`;
 * timeout do provedor retorna HTTP `504`;
 * respostas de erro sempre incluem `error` e `message`.
+
+---
+
+## Passo 7 — Planejamento técnico da consulta de CEP
+
+### Objetivo
+
+Criar o plano técnico da funcionalidade `GET /ceps/{cep}` antes de implementar
+código.
+
+### Arquivos criados
+
+```text
+specs/001-cep-lookup/plan.md
+specs/001-cep-lookup/research.md
+specs/001-cep-lookup/data-model.md
+specs/001-cep-lookup/contracts/openapi.yaml
+specs/001-cep-lookup/quickstart.md
+```
+
+### Arquivos atualizados
+
+```text
+specs/001-cep-lookup/spec.md
+specs/001-cep-lookup/checklists/requirements.md
+AGENTS.md
+DEVELOPMENT_LOG.md
+```
+
+### Decisões principais
+
+O planejamento manteve a arquitetura intencionalmente pequena:
+
+```text
+app/
+  __init__.py
+  main.py
+  models.py
+  brasil_api.py
+
+tests/
+  test_ceps.py
+```
+
+As responsabilidades foram separadas apenas onde isso ajuda a leitura e os
+testes:
+
+* `main.py`: aplicação, rota `GET /ceps/{cep}`, validação local do CEP e
+  mapeamento das respostas HTTP;
+* `models.py`: modelo público de resposta da API;
+* `brasil_api.py`: comunicação com a BrasilAPI e tradução de falhas externas;
+* `tests/test_ceps.py`: testes do comportamento público da API sem depender de
+  chamadas reais à BrasilAPI.
+
+### Integração externa
+
+O plano usa a BrasilAPI CEP v1:
+
+```text
+https://brasilapi.com.br/api/cep/v1/{cep}
+```
+
+A decisão foi usar chamadas assíncronas com HTTPX e timeout explícito de 5
+segundos.
+
+### Alinhamento de contrato
+
+Durante o planejamento, o comportamento de falha externa foi alinhado com a
+instrução mais recente:
+
+* `200`: CEP encontrado;
+* `400`: formato de CEP inválido;
+* `404`: CEP corretamente formatado, mas inexistente;
+* `502`: falha de comunicação com o provedor ou resposta inesperada;
+* `504`: timeout do provedor.
+
+Não haverá retries, banco de dados, cache, autenticação, Docker, jobs em
+background, repository pattern, CQRS, camadas DDD, factories, interfaces
+genéricas ou endpoints adicionais.
+
+### Commit sugerido
+
+```text
+docs: plan cep lookup implementation
+```

@@ -36,6 +36,6 @@
 - The successful response shape is documented with a JSON example.
 - Incomplete `neighborhood` or `street` values are explicitly allowed for existing CEPs.
 - Error outcomes are differentiated between validation error, not found, provider unavailable, provider timeout, and unexpected provider response.
-- Clarifications recorded HTTP `200` for success, HTTP `400` for invalid CEP, HTTP `404` for not found, HTTP `503` for provider unavailable or unexpected provider response, and HTTP `504` for timeout.
+- Planning alignment recorded HTTP `200` for success, HTTP `400` for invalid CEP, HTTP `404` for not found, HTTP `502` for provider unavailable or unexpected provider response, and HTTP `504` for timeout.
 - Error responses are required to include `error` and `message`.
 - The specification contains no clarification markers and is ready for `/speckit-plan`.
