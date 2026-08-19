@@ -448,3 +448,53 @@ genéricas ou endpoints adicionais.
 ```text
 docs: plan cep lookup implementation
 ```
+
+---
+
+## Passo 8 — Geração das tarefas de implementação
+
+### Objetivo
+
+Gerar a lista de tarefas executáveis para implementar a funcionalidade
+`GET /ceps/{cep}` sem escrever código ainda.
+
+### Arquivo criado
+
+```text
+specs/001-cep-lookup/tasks.md
+```
+
+### Decisões principais
+
+A lista foi mantida pequena e organizada por histórias de usuário:
+
+* US1: consulta bem-sucedida de CEP existente;
+* US2: rejeição local de CEP inválido antes de consulta externa;
+* US3: tratamento de CEP inexistente, falha do provedor, timeout e resposta
+  inesperada.
+
+Como a Constituição exige testes automatizados, cada história possui tarefas de
+teste antes das tarefas de implementação correspondentes.
+
+As tarefas preservam a arquitetura planejada:
+
+```text
+app/
+  __init__.py
+  main.py
+  models.py
+  brasil_api.py
+
+tests/
+  test_ceps.py
+```
+
+Nenhuma tarefa adiciona banco de dados, cache, autenticação, Docker, retries,
+camadas DDD, repository pattern, CQRS, factories, interfaces genéricas ou
+endpoints adicionais.
+
+### Commit sugerido
+
+```text
+docs: add cep lookup implementation tasks
+```
