@@ -4,12 +4,18 @@ __pycache__/
 
 # Virtual environments
 .venv/
+venv/
+.uv-cache/
 
 
 # Testes
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Build artifacts
+dist/
+*.egg-info/
 
 # IDEs
 .vscode/

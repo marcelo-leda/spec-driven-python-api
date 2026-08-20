@@ -548,3 +548,83 @@ specs/001-cep-lookup/tasks.md
 ```text
 docs: record consistency analysis
 ```
+
+---
+
+## Passo 10 — Implementação da consulta de CEP
+
+### Objetivo
+
+Implementar a funcionalidade `GET /ceps/{cep}` seguindo a especificação, o
+plano técnico, as tarefas e a Constituição do projeto.
+
+### Arquivos criados
+
+```text
+app/__init__.py
+app/main.py
+app/models.py
+app/brasil_api.py
+tests/test_ceps.py
+```
+
+### Arquivos atualizados
+
+```text
+pyproject.toml
+uv.lock
+.gitignore
+specs/001-cep-lookup/tasks.md
+specs/001-cep-lookup/quickstart.md
+DEVELOPMENT_LOG.md
+```
+
+### Decisões principais
+
+A implementação manteve a estrutura pequena aprovada no planejamento:
+
+* `app/main.py`: aplicação FastAPI, rota `GET /ceps/{cep}`, validação local do
+  CEP e mapeamento das respostas HTTP;
+* `app/models.py`: modelo público da resposta de CEP;
+* `app/brasil_api.py`: comunicação assíncrona com a BrasilAPI CEP v1 usando
+  HTTPX e timeout explícito de 5 segundos;
+* `tests/test_ceps.py`: testes do comportamento público da API usando test
+  doubles, sem chamadas reais à BrasilAPI.
+
+Foram preservados os comportamentos HTTP definidos nos artefatos:
+
+* `200`: CEP encontrado;
+* `400`: formato de CEP inválido;
+* `404`: CEP corretamente formatado, mas inexistente;
+* `502`: falha de comunicação com o provedor ou resposta inesperada;
+* `504`: timeout do provedor.
+
+### Validação
+
+Os testes automatizados foram executados com:
+
+```powershell
+.venv\Scripts\python.exe -m pytest
+```
+
+Resultado:
+
+```text
+11 passed
+```
+
+Os testes verificam:
+
+* resposta pública com apenas `cep`, `state`, `city`, `neighborhood` e `street`;
+* campos `neighborhood` e `street` como strings vazias quando indisponíveis;
+* rejeição local de CEP inválido antes de consulta externa;
+* respostas de erro com `error` e `message`;
+* ausência de detalhes internos nos erros;
+* falha, timeout e resposta inesperada do provedor sem chamadas reais à
+  BrasilAPI.
+
+### Commit 
+
+```text
+feat: implement cep lookup endpoint
+```

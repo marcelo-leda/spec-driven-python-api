@@ -20,8 +20,8 @@ independently testable.
 
 **Purpose**: Add only the dependencies and files required by the implementation plan.
 
-- [ ] T001 [P] Add HTTPX and pytest dependencies using `uv add` so `pyproject.toml` and `uv.lock` stay synchronized
-- [ ] T002 Create the planned application and test file structure in `app/__init__.py`, `app/main.py`, `app/models.py`, `app/brasil_api.py`, and `tests/test_ceps.py`
+- [X] T001 [P] Add HTTPX and pytest dependencies using `uv add` so `pyproject.toml` and `uv.lock` stay synchronized
+- [X] T002 Create the planned application and test file structure in `app/__init__.py`, `app/main.py`, `app/models.py`, `app/brasil_api.py`, and `tests/test_ceps.py`
 
 ---
 
@@ -29,7 +29,7 @@ independently testable.
 
 **Purpose**: Prepare shared test replacement for BrasilAPI before writing story tests.
 
-- [ ] T003 Prepare reusable fake BrasilAPI test doubles in `tests/test_ceps.py` to be wired to the FastAPI dependency after T007
+- [X] T003 Prepare reusable fake BrasilAPI test doubles in `tests/test_ceps.py` to be wired to the FastAPI dependency after T007
 
 **Checkpoint**: Test scaffolding is ready; user story tests can now be written before implementation.
 
@@ -47,13 +47,13 @@ unavailable address fields.
 
 ### Tests for User Story 1
 
-- [ ] T004 [US1] Add tests for unauthenticated complete and incomplete successful CEP responses in `tests/test_ceps.py`
+- [X] T004 [US1] Add tests for unauthenticated complete and incomplete successful CEP responses in `tests/test_ceps.py`
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Implement the public CEP response model with only `cep`, `state`, `city`, `neighborhood`, and `street` in `app/models.py`
-- [ ] T006 [US1] Implement async BrasilAPI CEP v1 lookup, 5 second timeout, and response normalization in `app/brasil_api.py`
-- [ ] T007 [US1] Implement `GET /ceps/{cep}` success path and replaceable BrasilAPI dependency in `app/main.py`
+- [X] T005 [US1] Implement the public CEP response model with only `cep`, `state`, `city`, `neighborhood`, and `street` in `app/models.py`
+- [X] T006 [US1] Implement async BrasilAPI CEP v1 lookup, 5 second timeout, and response normalization in `app/brasil_api.py`
+- [X] T007 [US1] Implement `GET /ceps/{cep}` success path and replaceable BrasilAPI dependency in `app/main.py`
 
 **Checkpoint**: User Story 1 works independently with fake provider data and returns only the public response shape.
 
@@ -69,11 +69,11 @@ the fake BrasilAPI dependency is not called.
 
 ### Tests for User Story 2
 
-- [ ] T008 [US2] Add invalid CEP tests for letters, punctuation, spaces, too few digits, too many digits, no provider call, and safe HTTP `400` error messages in `tests/test_ceps.py`
+- [X] T008 [US2] Add invalid CEP tests for letters, punctuation, spaces, too few digits, too many digits, no provider call, and safe HTTP `400` error messages in `tests/test_ceps.py`
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Add local CEP format validation and HTTP `400` error mapping in `app/main.py`
+- [X] T009 [US2] Add local CEP format validation and HTTP `400` error mapping in `app/main.py`
 
 **Checkpoint**: User Story 2 works independently and invalid CEPs never reach BrasilAPI.
 
@@ -90,13 +90,13 @@ implementation details in every error response.
 
 ### Tests for User Story 3
 
-- [ ] T010 [US3] Add tests for nonexistent CEP HTTP `404` with `error`, `message`, and safe error content in `tests/test_ceps.py`
-- [ ] T011 [US3] Add tests for provider/network failure HTTP `502`, timeout HTTP `504`, unexpected provider response HTTP `502`, and safe error bodies in `tests/test_ceps.py`
+- [X] T010 [US3] Add tests for nonexistent CEP HTTP `404` with `error`, `message`, and safe error content in `tests/test_ceps.py`
+- [X] T011 [US3] Add tests for provider/network failure HTTP `502`, timeout HTTP `504`, unexpected provider response HTTP `502`, and safe error bodies in `tests/test_ceps.py`
 
 ### Implementation for User Story 3
 
-- [ ] T012 [US3] Translate BrasilAPI not-found, network failure, timeout, and unexpected payload outcomes in `app/brasil_api.py`
-- [ ] T013 [US3] Map BrasilAPI lookup outcomes to HTTP `404`, `502`, and `504` responses with `error` and `message` in `app/main.py`
+- [X] T012 [US3] Translate BrasilAPI not-found, network failure, timeout, and unexpected payload outcomes in `app/brasil_api.py`
+- [X] T013 [US3] Map BrasilAPI lookup outcomes to HTTP `404`, `502`, and `504` responses with `error` and `message` in `app/main.py`
 
 **Checkpoint**: All specified success and error outcomes are covered by automated tests without live BrasilAPI calls.
 
@@ -106,10 +106,10 @@ implementation details in every error response.
 
 **Purpose**: Verify the feature, documentation, and educational traceability.
 
-- [ ] T014 Run the automated test suite for the feature using `tests/test_ceps.py`
-- [ ] T015 [P] Validate quickstart scenarios and update any stale command or expected outcome in `specs/001-cep-lookup/quickstart.md`
-- [ ] T016 [P] Review API contract consistency against implemented behavior in `specs/001-cep-lookup/contracts/openapi.yaml`
-- [ ] T017 Update the completed implementation step and verification notes in `DEVELOPMENT_LOG.md`
+- [X] T014 Run the automated test suite for the feature using `tests/test_ceps.py`
+- [X] T015 [P] Validate quickstart scenarios and update any stale command or expected outcome in `specs/001-cep-lookup/quickstart.md`
+- [X] T016 [P] Review API contract consistency against implemented behavior in `specs/001-cep-lookup/contracts/openapi.yaml`
+- [X] T017 Update the completed implementation step and verification notes in `DEVELOPMENT_LOG.md`
 
 ---
 

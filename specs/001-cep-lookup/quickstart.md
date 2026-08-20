@@ -15,13 +15,19 @@ not an implementation guide.
 uv sync
 ```
 
-If HTTPX and pytest are not yet present when tasks are generated, add them during
-implementation planning tasks before running the commands below.
+HTTPX and pytest are declared as project dependencies.
 
 ## Run Automated Tests
 
 ```powershell
 uv run pytest
+```
+
+If `uv` is not available on PATH in the current shell but the local environment
+already exists, run:
+
+```powershell
+.venv\Scripts\python.exe -m pytest
 ```
 
 Expected result:
