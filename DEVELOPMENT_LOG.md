@@ -521,7 +521,7 @@ Nesta etapa, o Spec Kit analisa principalmente:
 Como o projeto utiliza Codex em skills mode:
 
 ```text
-[$speckit-analyze](C:\Desenvolvimento\Pessoal\spec-driven-python-api\.agents\skills\speckit-analyze\SKILL.md)
+[$speckit-analyze](...S\spec-driven-python-api\.agents\skills\speckit-analyze\SKILL.md)
 ```
 
 ### Resultado da análise
@@ -627,4 +627,58 @@ Os testes verificam:
 
 ```text
 feat: implement cep lookup endpoint
+```
+
+---
+
+## Passo 11 — Convergência e validação final
+
+### Objetivo
+
+Validar que a implementação final corresponde aos requisitos, ao plano
+técnico e às tarefas aprovadas antes do encerramento da feature.
+
+### Comando utilizado
+
+Como o projeto utiliza Codex em skills mode:
+
+```text
+[$speckit-converge](...\spec-driven-python-api\.agents\skills\speckit-converge\SKILL.md)
+```
+
+### Resultado
+
+A análise de convergência não encontrou lacunas entre a implementação e os
+artefatos aprovados.
+
+Foram verificados:
+
+* requisitos funcionais;
+* critérios de sucesso;
+* cenários de aceitação;
+* decisões do plano técnico;
+* tarefas concluídas;
+* princípios da Constituição do projeto.
+
+Nenhuma nova tarefa de convergência precisou ser adicionada a
+`specs/001-cep-lookup/tasks.md`.
+
+### Validação final
+
+Os testes automatizados foram executados novamente com:
+
+```powershell
+.venv\Scripts\python.exe -m pytest
+```
+
+Resultado:
+
+```text
+11 passed
+```
+
+### Commit
+
+```text
+docs: record final convergence validation
 ```
